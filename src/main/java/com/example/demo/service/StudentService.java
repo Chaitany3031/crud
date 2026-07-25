@@ -48,7 +48,16 @@ public class StudentService {
         studentToSave.setRollNo(studentReq.getRollNo());
         studentToSave.setSubject(studentReq.getSubject());
 
-        return studentRepository.save(studentToSave);
+        return studentRepository.save(studentToSave); //GitHubeast31
+    }
+
+    public Boolean deleteStudent(Long id){
+        Boolean isStudent = studentRepository.existsById(id);
+        if(!isStudent){
+            return false;
+        }
+        studentRepository.deleteById(id);
+        return true;
     }
 
 }

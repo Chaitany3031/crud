@@ -55,4 +55,13 @@ public class StudentController {
         return ResponseEntity.status(HttpStatus.CREATED).body(studentResp);
     }
 
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<String> deleteStudent(@PathVariable Long id){
+        Boolean isDeleted = studentService.deleteStudent(id);
+        if(!isDeleted){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Not found");
+        }
+        return ResponseEntity.status(HttpStatus.OK).body("Record deleted");
+    }
+
 }
